@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Todo Desktop</title><link rel="stylesheet" href="/public/css/style.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-icon">✓</div><div><strong>Daylist</strong><small>Personal planner</small></div></div>
+    <div class="side-label">MENU</div>
+    <button class="nav active" data-filter="all"><span>▦</span> Semua tugas <b id="nav-all">0</b></button>
+    <button class="nav" data-filter="active"><span>◷</span> Belum selesai <b id="nav-active">0</b></button>
+    <button class="nav" data-filter="completed"><span>✓</span> Selesai <b id="nav-completed">0</b></button>
+    <div class="sidebar-bottom"><div class="tip"><span>✦</span><strong>Fokus satu per satu.</strong><p>Tugas kecil yang selesai tetap sebuah kemajuan.</p></div><small class="version">DAYLIST · DESKTOP</small></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><p class="eyebrow" id="today-label">PERSONAL WORKSPACE</p><h1 id="page-title">Semua tugas</h1></div><div class="top-actions"><span class="local-tag"><i></i> Tersimpan lokal</span><div class="avatar">Y</div></div></header>
+    <section class="welcome"><div><p class="eyebrow light">HARI INI</p><h2>Rencanakan harimu,<br><em>selesaikan satu per satu.</em></h2><p class="welcome-sub">Catat yang penting. Beri waktu untuk setiap tujuan.</p></div><div class="welcome-mark">✳</div></section>
+    <section class="stats"><article class="stat-card"><span class="stat-icon blue">▦</span><div><small>Total tugas</small><strong id="stat-total">0</strong></div></article><article class="stat-card"><span class="stat-icon amber">◷</span><div><small>Belum selesai</small><strong id="stat-active">0</strong></div></article><article class="stat-card"><span class="stat-icon green">✓</span><div><small>Selesai</small><strong id="stat-completed">0</strong></div></article></section>
+    <section class="task-section"><div class="section-heading"><div><h3>Daftar tugas</h3><p>Kelola aktivitas dan deadline kamu.</p></div><button class="primary-btn" id="add-btn">＋ Tambah tugas</button></div>
+      <div class="toolbar"><div class="search"><span>⌕</span><input id="search" placeholder="Cari tugas..."></div><select id="sort"><option value="due">Deadline terdekat</option><option value="new">Terbaru ditambahkan</option></select></div>
+      <div id="task-list" class="task-list"><div class="empty"><div class="empty-icon">✳</div><strong>Belum ada tugas</strong><p>Tambahkan tugas pertamamu untuk memulai.</p></div></div>
+    </section>
+    <footer>Daylist menyimpan tugas di perangkat ini <span>● Offline-ready</span></footer>
+  </main>
+</div>
+<div class="modal-backdrop" id="modal" hidden><form class="modal" id="task-form"><div class="modal-head"><div><p class="eyebrow">TASK DETAILS</p><h2 id="modal-title">Tambah tugas</h2></div><button type="button" class="close-btn" id="close-modal">×</button></div>
+  <label>Judul tugas <input id="title" maxlength="180" required placeholder="Contoh: Belajar GoFiber"></label>
+  <label>Deskripsi <textarea id="description" rows="3" placeholder="Catatan tambahan (opsional)"></textarea></label>
+  <div class="form-row"><label>Kategori <input id="category" maxlength="60" placeholder="Belajar, Kuliah, Pribadi"></label><label>Prioritas <select id="priority"><option>Rendah</option><option selected>Sedang</option><option>Tinggi</option></select></label></div>
+  <label>Deadline <input id="due-at" type="datetime-local"></label>
+  <p class="form-hint">Pengingat desktop akan muncul sekitar 10 menit sebelum deadline, selama aplikasi terbuka.</p>
+  <div class="modal-actions"><button type="button" class="secondary-btn" id="cancel-btn">Batal</button><button class="primary-btn" type="submit">Simpan tugas</button></div>
+</form></div>
+<div id="toast" class="toast" role="status"></div>
+<script src="/public/js/app.js"></script>
+</body></html>

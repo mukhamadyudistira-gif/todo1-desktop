@@ -1,0 +1,8 @@
+{
+  "version": "2",
+  "name": "todo-desktop",
+  "outputfilename": "daylist",
+  "frontend:dir": "frontend",
+  "frontend:install": "",
+  "frontend:build": ""
+}
